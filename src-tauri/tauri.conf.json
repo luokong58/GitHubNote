@@ -1,0 +1,48 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "GitHubNote",
+  "version": "../package.json",
+  "identifier": "com.githubnote.app",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [{
+      "title": "GitHubNote",
+      "width": 1440,
+      "height": 900,
+      "minWidth": 1100,
+      "minHeight": 720,
+      "resizable": true,
+      "center": true,
+      "backgroundColor": "#0a0a0c"
+    }],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none'",
+      "devCsp": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost https://api.github.com ws://127.0.0.1:1420 http://127.0.0.1:1420; object-src 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "publisher": "GitHubNote Contributors",
+    "category": "DeveloperTool",
+    "copyright": "Copyright © 2026 GitHubNote Contributors",
+    "shortDescription": "Discover, explore and collect remarkable open-source projects",
+    "longDescription": "GitHubNote is a local-first desktop app for discovering GitHub open-source projects with the visual rhythm of a content feed. Save favorites, organize collections, write notes and understand projects with your own AI provider.",
+    "windows": {
+      "allowDowngrades": false,
+      "webviewInstallMode": { "type": "downloadBootstrapper", "silent": true },
+      "nsis": {
+        "installMode": "currentUser",
+        "displayLanguageSelector": false,
+        "startMenuFolder": "GitHubNote",
+        "languages": ["English", "SimpChinese"]
+      }
+    }
+  }
+}

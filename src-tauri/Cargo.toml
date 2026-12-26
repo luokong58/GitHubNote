@@ -1,0 +1,46 @@
+[package]
+name = "githubnote"
+version = "0.1.1"
+description = "Discover, explore and collect remarkable open-source projects"
+edition = "2021"
+rust-version = "1.85"
+license = "MIT"
+
+[lib]
+name = "githubnote_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "=2.8.1", features = [] }
+
+[dependencies]
+tauri = { version = "=2.13.1", features = [] }
+tauri-plugin-opener = "=2.7.3"
+tauri-plugin-dialog = "=2.9.0"
+tauri-plugin-fs = "=2.8.0"
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
+# SQLx 0.9 separates the async runtime from TLS. SQLite is an embedded, on-disk
+# database, so no TLS stack is compiled in; `macros` provides `sqlx::migrate!`.
+sqlx = { version = "=0.9.1", default-features = false, features = ["runtime-tokio", "sqlite", "migrate", "macros", "tls-none"] }
+tokio = { version = "=1.55.0", features = ["macros", "rt-multi-thread"] }
+time = { version = "=0.3.55", features = ["formatting", "parsing", "macros"] }
+keyring-core = "=1.1.1"
+windows-native-keyring-store = "=1.1.0"
+# `system-proxy` honors the Windows proxy settings so AI providers stay reachable
+# for users behind a configured system proxy, matching WebView2 behaviour.
+# `native-tls` uses SChannel: no third-party crypto C code to compile and the
+# Windows certificate store is trusted directly, so builds need no vcvars shell.
+reqwest = { version = "=0.13.5", default-features = false, features = ["json", "native-tls", "charset", "http2", "system-proxy", "gzip"] }
+thiserror = "=2.0.24"
+url = "=2.5.9"
+
+[dev-dependencies]
+tempfile = "3.27.0"
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+opt-level = "s"

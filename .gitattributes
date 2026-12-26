@@ -1,0 +1,6 @@
+* text=auto eol=lf
+# SQLx validates the bytes of published migrations on every startup.
+src-tauri/migrations/*.sql text eol=lf
+*.png binary
+*.ico binary
+*.icns binary
