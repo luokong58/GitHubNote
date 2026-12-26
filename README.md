@@ -6,7 +6,9 @@
 
 ## 安装与首次使用
 
-1. 在交付目录运行 `Get-FileHash .\GitHubNote_0.1.1_x64-setup.exe -Algorithm SHA256`，与 `SHA256SUMS.txt` 核对。本次 EXE **未签名**，请确认来源。
+[下载 Windows x64 安装包](releases/v0.1.1/GitHubNote_0.1.1_x64-setup.exe?raw=true) · [查看 SHA-256 校验值](releases/v0.1.1/SHA256SUMS.txt)
+
+1. 在安装包所在目录运行 `Get-FileHash .\GitHubNote_0.1.1_x64-setup.exe -Algorithm SHA256`，与上方的 SHA-256 校验值核对。本次 EXE **未签名**，请确认来源。
 2. 运行安装向导。按当前 Windows 用户安装，若缺少 WebView2，安装程序需要联网下载运行时。
 3. 启动后点 **Skip for now** 即可匿名浏览。点击卡片查看 README，在 **Notes** 保存笔记会同时收藏项目。按 **Ctrl+K** 搜索。
 4. 在 **Settings → Backup & restore** 导出资料。普通卸载保留资料。JSON 含明文笔记与历史，请妥善保管。

@@ -4,3 +4,4 @@ src-tauri/migrations/*.sql text eol=lf
 *.png binary
 *.ico binary
 *.icns binary
+*.exe binary
